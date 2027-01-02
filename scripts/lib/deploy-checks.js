@@ -150,7 +150,7 @@ function mainnetSettings(env, deployer) {
   if (!verifiers.length) throw new Error("At least one address is required in _verifiers on mainnet");
   assertNoDuplicates("_verifiers", verifiers);
   const nonVotingWallets = nonVotingList(env._nonVotingWallets);
-  // The deployer receives the whole supply: unsold INV must not vote.
+  // The deployer receives the whole supply: undistributed INV must not vote.
   validateAddress("deployer", deployer);
   if (!nonVotingWallets.some((a) => a.toLowerCase() === deployer.toLowerCase())) {
     throw new Error(`_nonVotingWallets must include the deployer address ${deployer} on mainnet`);

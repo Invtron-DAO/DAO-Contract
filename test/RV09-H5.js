@@ -54,7 +54,7 @@ async function openElection(ctx) {
   return 1;
 }
 
-describe("RV09 H5: the wallets holding unsold and unvested INV cannot vote", function () {
+describe("RV09 H5: the wallets holding undistributed and unvested INV cannot vote", function () {
   it("lists the wallets at deployment, with one event each", async function () {
     const ctx = await setup();
     for (const a of ctx.listed) expect(await ctx.dao.isNonVoting(a)).to.equal(true);

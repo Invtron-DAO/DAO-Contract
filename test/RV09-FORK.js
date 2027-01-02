@@ -45,7 +45,7 @@ const PAIR_ABI = [
     const factory = new ethers.Contract(checks.MAINNET_UNISWAP_V2_FACTORY, [
       "function getPair(address, address) view returns (address)", "function createPair(address, address) returns (address)",
     ], signer);
-    // The planned opening: $0.20 per INV.
+    // Example price for this test: $0.20 per INV.
     Object.assign(ctx, await fx.buybackFixture({
       settings: { feedPrice: 2n * 10n ** 7n }, pool: { stable, factory }, endorserHoldingInv: "60000",
       walletInv: "60000", voterInv: "1200000", mint: setUsdc,
@@ -55,7 +55,7 @@ const PAIR_ABI = [
   afterEach(async function () { await ethers.provider.send("evm_revert", [snapshot]); });
   after(async function () { await network.provider.request({ method: "hardhat_reset", params: [] }); });
 
-  /// The planned pool, $4.0M beside 20M INV; `owner` gets all of its liquidity.
+  /// An example pool, $4.0M beside 20M INV; `owner` gets all of its liquidity.
   async function openPool(owner, usd = 4_000_000, inv = 20_000_000) {
     const { factory, stable, dao, deployer } = ctx;
     await factory.createPair(stable.address, dao.address);

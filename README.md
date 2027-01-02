@@ -212,7 +212,7 @@ A filing marked as the last one closes the startup on record when it is paid. A 
 
 `purchaseStatus()` says whether a purchase can run now, and otherwise why not: `NothingWaiting`, `Paused`, `TooSoon`, `NoValidPrice`, `PriceJump`, `NoPool`, `PoolTooThin` or `PriceTooHigh`.
 
-At the planned opening pool ($4.0M beside 20M INV) one purchase is at most $10,000, costs about 0.55% in fee and price movement, and moves the pool price by about 0.5%. That is at most $80,000 a day, and a payment of $1M takes about 13 days.
+With $4.0M of USDC in the pool, for example, one purchase is at most $10,000, costs about 0.55% in fee and price movement, and moves the pool price by about 0.5%. That is at most $80,000 a day, and a payment of $1M takes about 13 days.
 
 What this does not solve:
 
@@ -271,12 +271,12 @@ Notes:
 
 - Addresses must be valid and non-zero.
 - `InvUsdToken` is deployed by the scripts, and ownership moves to the DAO.
-- Put every wallet that will hold unsold or unvested INV in `_nonVotingWallets`. The mainnet script checks only that the deployer is there, and the list cannot be changed later.
+- Put every wallet that will hold undistributed or unvested INV in `_nonVotingWallets`. The mainnet script checks only that the deployer is there, and the list cannot be changed later.
 - Only the initial E-CEO can appoint verifiers. When the deployer is the initial E-CEO, the scripts appoint them and record a one-year Endorser verification for each initial Endorser. Otherwise the scripts print the calls the E-CEO must make, and `dv-main.js` exits with a failure status.
 - Each initial Endorser must hold at least its bar of INV ($10,000 at the deployment price) to vote. The scripts do not transfer tokens; send them right after deployment.
 - The scripts write `info/addressInfo.json`, the six ABI files and `project-details/ContractRef.txt`. `dv-test.js` also copies them into the dashboard's `src/contracts` folder (`DASHBOARD_DIR`; `SKIP_DASHBOARD_COPY=true` skips it).
 - `dv-main.js` waits `DEPLOY_CONFIRMATIONS` blocks (default 1), and up to `DEPLOY_TX_TIMEOUT_MS` (default 600000) for the DAO deployment.
-- All 1,000,000,000 INV are minted to the deployer at construction. Vesting and the token sale are not on-chain in this repository.
+- All 1,000,000,000 INV are minted to the deployer at construction. Vesting and the community airdrop are not on-chain in this repository.
 
 ## Minting
 
